@@ -9,8 +9,6 @@ import { Card } from '../../components/ui/Card'
 
 const labels: Record<string, { en: string; fr: string; descriptionEn: string; descriptionFr: string }> = {
   analytics: { en: 'Analytics', fr: 'Analyses', descriptionEn: 'Interactive financial analysis will be added in a later phase.', descriptionFr: 'Les analyses financières interactives seront ajoutées dans une phase ultérieure.' },
-  passport: { en: 'Financial Passport', fr: 'Passeport financier', descriptionEn: 'A user-controlled document preview is planned. It is not a credit score or certified statement.', descriptionFr: 'Un aperçu documentaire contrôlé par l’utilisateur est prévu. Ce n’est ni un score de crédit ni un relevé certifié.' },
-  loans: { en: 'Loan simulator', fr: 'Simulateur de prêt', descriptionEn: 'A repayment calculator is planned. It will not make or recommend credit eligibility decisions.', descriptionFr: 'Un calculateur de remboursement est prévu. Il ne décidera ni ne recommandera une admissibilité au crédit.' },
   budgets: { en: 'Budgets & goals', fr: 'Budgets et objectifs', descriptionEn: 'Budget planning is a future feature and does not currently store any targets.', descriptionFr: 'La planification budgétaire est une fonction future et aucun objectif n’est enregistré actuellement.' },
   goals: { en: 'Goals', fr: 'Objectifs', descriptionEn: 'Goal tracking is a future feature and does not currently store any targets.', descriptionFr: 'Le suivi des objectifs est une fonction future et aucun objectif n’est enregistré actuellement.' },
   debts: { en: 'Receivables & debts', fr: 'Créances et dettes', descriptionEn: 'A dedicated local record workflow has not been implemented yet.', descriptionFr: 'Le flux local dédié aux créances et dettes n’est pas encore implémenté.' },

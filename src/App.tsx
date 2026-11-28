@@ -157,6 +157,20 @@ const router = createBrowserRouter([
         },
       },
       {
+        path: 'passport',
+        lazy: async () => {
+          const { FinancialPassportPage } = await import('./features/financial-tools/FinancialPassportPage')
+          return { Component: FinancialPassportPage }
+        },
+      },
+      {
+        path: 'loans',
+        lazy: async () => {
+          const { LoanSimulatorPage } = await import('./features/financial-tools/LoanSimulatorPage')
+          return { Component: LoanSimulatorPage }
+        },
+      },
+      {
         path: 'privacy',
         lazy: async () => {
           const { PrivacyCenterPage } = await import('./features/privacy/PrivacyCenterPage')
@@ -165,8 +179,6 @@ const router = createBrowserRouter([
       },
       ...[
         'analytics',
-        'passport',
-        'loans',
         'budgets',
         'goals',
         'debts',
@@ -219,10 +231,22 @@ const router = createBrowserRouter([
           return { Component: AssistantPage }
         },
       },
+      {
+        path: 'passport',
+        lazy: async () => {
+          const { DemoFinancialPassportPage } = await import('./features/financial-tools/DemoFinancialPassportPage')
+          return { Component: DemoFinancialPassportPage }
+        },
+      },
+      {
+        path: 'loans',
+        lazy: async () => {
+          const { DemoLoanSimulatorPage } = await import('./features/financial-tools/DemoLoanSimulatorPage')
+          return { Component: DemoLoanSimulatorPage }
+        },
+      },
       ...[
         'analytics',
-        'passport',
-        'loans',
         'budgets',
         'goals',
         'debts',

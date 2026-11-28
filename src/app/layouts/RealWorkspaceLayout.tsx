@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDownUp, LayoutDashboard, LogOut, Menu, MessageCircle, Settings, Shield, WandSparkles, X } from 'lucide-react'
+import { ArrowDownUp, FileCheck2, LayoutDashboard, LogOut, Menu, MessageCircle, Settings, Shield, WalletCards, WandSparkles, X } from 'lucide-react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../providers/useAuth'
 import { useLanguage } from '../providers/useLanguage'
@@ -10,6 +10,8 @@ const items = [
   { path: 'dashboard', icon: LayoutDashboard, en: 'Dashboard', fr: 'Tableau de bord' },
   { path: 'transactions', icon: ArrowDownUp, en: 'Transactions', fr: 'Transactions' },
   { path: 'capture', icon: WandSparkles, en: 'Smart Capture', fr: 'Saisie intelligente' },
+  { path: 'passport', icon: FileCheck2, en: 'Financial Passport', fr: 'Passeport financier' },
+  { path: 'loans', icon: WalletCards, en: 'Loan Simulator', fr: 'Simulateur de prêt' },
   { path: 'assistant', icon: MessageCircle, en: 'AI Assistant', fr: 'Assistant IA' },
   { path: 'settings', icon: Settings, en: 'Settings', fr: 'Paramètres' },
   { path: 'privacy', icon: Shield, en: 'Privacy', fr: 'Confidentialité' },

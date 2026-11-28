@@ -14,7 +14,8 @@ const englishContent = {
     sections: [
       ['Smart transaction capture', 'An existing Firebase AI Logic service can structure short notes on-device. Review is required; the preview does not save until explicitly added to the synthetic demo workspace.'],
       ['Financial overview', 'The interactive dashboard calculates income, expenses and cash-flow summaries from a single labeled synthetic dataset.'],
-      ['Financial Passport', 'A planned user-generated document concept. It is not a certified bank statement, credit score or creditworthiness report.'],
+      ['Financial Passport', 'Create and export a local summary of selected business records. It is not a certified bank statement, credit score or creditworthiness report.'],
+      ['Loan simulator', 'Explore fixed-rate repayment schedules, fees and a local comparison of up to three scenarios. It does not recommend borrowing or assess eligibility.'],
       ['Financial education', 'A user-facing assistant starts only from predefined, non-sensitive education prompts. Cloud-capable requests require fresh consent.'],
     ],
   },
@@ -25,7 +26,7 @@ const englishContent = {
       ['Record business activity', 'Enter a demonstration record manually or try private extraction when a supported local model is available.'],
       ['Review every detail', 'Check amounts, dates and currency before any reviewed transaction is added to the local demonstration workspace.'],
       ['Understand the overview', 'Dashboard values are calculated from the same synthetic demo records and are not accounting or lending advice.'],
-      ['Prepare documentation', 'The Financial Passport is a future concept for portable user-generated documentation.'],
+      ['Prepare documentation', 'Review a local summary of selected records, optionally include transaction details, and export a PDF.'],
     ],
   },
   privacy: {
@@ -57,7 +58,8 @@ const frenchContent = {
     sections: [
       ['Saisie intelligente', 'Un service Firebase AI Logic peut structurer de courtes notes sur l’appareil. Une vérification humaine est requise et rien n’est enregistré avant confirmation dans la démo.'],
       ['Aperçu financier', 'Le tableau de bord calcule revenus, dépenses et flux de trésorerie à partir d’un seul jeu synthétique clairement signalé.'],
-      ['Passeport financier', 'Un concept futur de document généré par l’utilisateur. Ce n’est ni un relevé bancaire certifié, ni un score de crédit.'],
+      ['Passeport financier', 'Créez et exportez un résumé local des registres choisis. Ce n’est ni un relevé bancaire certifié, ni un score de crédit ou une évaluation de solvabilité.'],
+      ['Simulateur de prêt', 'Explorez les échéanciers à taux fixe, les frais et la comparaison locale de trois scénarios au maximum. Il ne recommande aucun emprunt et n’évalue pas l’admissibilité.'],
       ['Éducation financière', 'L’assistant commence avec des questions éducatives prédéfinies et non sensibles. Les requêtes cloud nécessitent un consentement distinct.'],
     ],
   },
@@ -68,7 +70,7 @@ const frenchContent = {
       ['Enregistrer l’activité', 'Saisissez une entrée de démonstration ou essayez l’extraction privée si un modèle local compatible est disponible.'],
       ['Vérifier chaque détail', 'Contrôlez montants, dates et devises avant d’ajouter une transaction à l’espace de démonstration local.'],
       ['Comprendre l’aperçu', 'Les valeurs sont calculées à partir des mêmes données synthétiques et ne constituent pas un conseil comptable ou financier.'],
-      ['Préparer des documents', 'Le passeport financier est un concept futur de documentation portable générée par l’utilisateur.'],
+      ['Préparer des documents', 'Consultez un résumé local des registres choisis, ajoutez éventuellement le détail des transactions et exportez un PDF.'],
     ],
   },
   privacy: {

@@ -67,7 +67,7 @@ const en = {
     'Sensitive transaction extraction is restricted to on-device inference. Cloud AI is reserved for allowlisted, non-sensitive help and requires fresh consent.',
   'landing.passportTitle': 'Your financial story, made portable',
   'landing.passportBody':
-    'A future Financial Passport can help organize information you choose to share. It is not a certified bank statement or a creditworthiness report.',
+    'Create a local summary of selected business records and export it as a PDF. It is not an audited statement, credit score or creditworthiness report.',
   'landing.ctaTitle': 'Build a clearer financial future, one transaction at a time.',
   'common.demoLabel': 'Demonstration workspace',
   'common.syntheticNotice':
@@ -180,7 +180,7 @@ const fr: Record<keyof typeof en, string> = {
     'L’extraction de transactions sensibles est limitée au traitement sur l’appareil. Les requêtes cloud non sensibles nécessitent un consentement explicite.',
   'landing.passportTitle': 'Votre histoire financière, à emporter',
   'landing.passportBody':
-    'Un futur passeport financier pourra organiser les informations que vous choisissez de partager. Ce n’est ni un relevé bancaire certifié ni un rapport de solvabilité.',
+    'Créez un résumé local des registres choisis et exportez-le en PDF. Ce n’est ni un état audité, ni un score de crédit ou une évaluation de solvabilité.',
   'landing.ctaTitle': 'Construisez un avenir financier plus clair, une transaction à la fois.',
   'common.demoLabel': 'Espace de démonstration',
   'common.syntheticNotice':

@@ -27,18 +27,18 @@ import { seedTransactions } from '../../demo/data/seedTransactions'
 const englishFeatures = [
   { icon: ArrowDownUp, title: 'Smart transaction capture', copy: 'Structure everyday notes with private on-device AI and editable review.', status: 'Working preview' },
   { icon: PieChart, title: 'Financial dashboard', copy: 'Explore a clear overview using one consistent synthetic business dataset.', status: 'Demo available' },
-  { icon: FileCheck2, title: 'Financial Passport', copy: 'A future, user-controlled way to organize portable financial documentation.', status: 'Planned' },
+  { icon: FileCheck2, title: 'Financial Passport', copy: 'Create a local summary of selected business records and export it as a PDF.', status: 'Local preview' },
   { icon: Bot, title: 'AI financial coach', copy: 'Start with predefined financial literacy prompts and privacy-aware inference.', status: 'Education preview' },
-  { icon: WalletCards, title: 'Loan simulator', copy: 'Explore repayment scenarios without making credit decisions.', status: 'Planned' },
+  { icon: WalletCards, title: 'Loan simulator', copy: 'Compare fixed-rate repayment schedules locally; no credit decisions are made.', status: 'Local simulator' },
   { icon: WifiOff, title: 'Local-first foundation', copy: 'Designed for intermittent connectivity with processing choices made visible.', status: 'Foundation' },
 ]
 
 const frenchFeatures = [
   { icon: ArrowDownUp, title: 'Saisie intelligente', copy: 'Structurez des notes avec une IA locale et vérifiez chaque champ.', status: 'Aperçu fonctionnel' },
   { icon: PieChart, title: 'Tableau de bord financier', copy: 'Consultez une vue claire basée sur un même jeu de données synthétiques.', status: 'Démo disponible' },
-  { icon: FileCheck2, title: 'Passeport financier', copy: 'Un futur moyen de préparer des documents financiers portables et contrôlés par vous.', status: 'Planifié' },
+  { icon: FileCheck2, title: 'Passeport financier', copy: 'Créez un résumé local des registres choisis et exportez-le en PDF.', status: 'Aperçu local' },
   { icon: Bot, title: 'Coach financier IA', copy: 'Commencez avec des questions éducatives prédéfinies et une IA respectueuse de la vie privée.', status: 'Aperçu éducatif' },
-  { icon: WalletCards, title: 'Simulateur de prêt', copy: 'Explorez des scénarios de remboursement sans décision de crédit.', status: 'Planifié' },
+  { icon: WalletCards, title: 'Simulateur de prêt', copy: 'Comparez localement des échéanciers à taux fixe, sans décision de crédit.', status: 'Simulation locale' },
   { icon: WifiOff, title: 'Fondation locale', copy: 'Conçue pour les connexions intermittentes, avec des choix de traitement visibles.', status: 'Fondation' },
 ]
 
@@ -109,7 +109,7 @@ export function LandingPage() {
         ['Puis-je l’utiliser sans Internet ?', 'Certaines fonctions locales peuvent fonctionner après préparation du modèle. La disponibilité dépend du navigateur et de l’appareil. Les fonctions cloud nécessitent une connexion.'],
         ['Où mes données financières sont-elles traitées ?', 'L’extraction de transactions est limitée au modèle local et échoue si le SDK ne confirme pas le traitement sur l’appareil. Les exemples éducatifs cloud nécessitent un consentement distinct.'],
         ['CreditBridge AI accorde-t-il des prêts ?', 'Non. L’application n’accorde pas de prêt et ne décide pas de l’éligibilité au crédit.'],
-        ['Qu’est-ce qu’un passeport financier ?', 'Un concept de documentation portable générée par l’utilisateur, qui ne constitue pas un relevé bancaire certifié ni une évaluation de solvabilité.'],
+        ['Qu’est-ce qu’un passeport financier ?', 'Un résumé local des registres professionnels sélectionnés par l’utilisateur. Il ne s’agit pas d’un relevé certifié, d’un score de crédit ou d’une évaluation de solvabilité.'],
         ['Quelles devises sont disponibles ?', 'Les outils prennent en charge MAD, XAF, XOF, EUR et USD. Le jeu de démonstration utilise MAD et ne convertit pas les montants.'],
         ['Et si mon appareil ne prend pas en charge l’IA locale ?', 'Vous pouvez saisir les transactions manuellement dans l’espace de démonstration. Les données de démonstration ne sont pas envoyées au cloud.'],
       ]
@@ -118,7 +118,7 @@ export function LandingPage() {
         ['Can I use it without internet?', 'Some local features may work after model preparation. Availability depends on browser and device support. Cloud features require connectivity.'],
         ['Where is my financial information processed?', 'Transaction extraction is pinned to the on-device model and fails closed unless the SDK reports on-device inference. Cloud education examples require separate consent.'],
         ['Does CreditBridge AI provide loans?', 'No. The application does not issue loans or make credit eligibility decisions.'],
-        ['What is a Financial Passport?', 'A concept for user-generated portable documentation; it is not a certified bank statement or a creditworthiness report.'],
+        ['What is a Financial Passport?', 'A local summary of business records selected by the user. It is not a certified statement, credit score or creditworthiness assessment.'],
         ['Which currencies are supported?', 'The tools support MAD, XAF, XOF, EUR and USD. The synthetic demo workspace uses MAD and does not convert values.'],
         ['What if my device cannot run on-device AI?', 'You can create a manual transaction preview in the demonstration workspace. Demo data is not sent to cloud AI.'],
       ]
@@ -335,7 +335,7 @@ export function LandingPage() {
                 {t('landing.passportBody')}
               </p>
               <Link className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline" to="/app/passport">
-                {language === 'fr' ? 'Découvrir le concept' : 'Explore the concept'}
+                {language === 'fr' ? 'Ouvrir l’aperçu local' : 'Open local preview'}
                 <ArrowRight aria-hidden="true" size={16} />
               </Link>
             </div>

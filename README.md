@@ -28,6 +28,12 @@ the Firebase and hybrid-AI services:
 - A real dashboard calculated from the selected business's IndexedDB records,
   with currency-aware totals, period filters, comparisons, recent activity,
   and expense-category visualizations.
+- A local Financial Passport with date/currency filters, transparent
+  documentation-readiness checks, methodology notes, and optional PDF
+  transaction detail.
+- A fixed-rate loan simulator with explicit fee treatment, amortization
+  schedule, currency-separated scenario comparisons, local cash-flow context,
+  and CSV export. It does not assess affordability or credit eligibility.
 - A private transaction extraction path hard-restricted to
   `ONLY_ON_DEVICE`; it discards outputs unless the SDK reports on-device
   inference. Reviewed records are added only after explicit user confirmation.
@@ -42,10 +48,11 @@ are synthetic and denominated in MAD. Real authentication and account workspaces
 are separate from this demonstration repository. No financial cloud
 synchronization is connected.
 
-The Financial Passport, loan simulator, advanced analytics, budgets, debts, and
-notifications remain clearly labeled previews. Account settings support the
-display name and business timezone. There is no automated credit eligibility
-decision, generated credit score, or certified financial document.
+The Financial Passport and loan simulator are local tools, not audited
+financial products. Advanced analytics, budgets, debts, and notifications
+remain previews. Account settings support the display name and business
+timezone. There is no automated credit eligibility decision, generated credit
+score, or certified financial document.
 
 ## Architecture and privacy boundary
 
@@ -191,9 +198,12 @@ ambiguous currency, dashboard calculations, local demo repository operations,
 onboarding privacy defaults, authentication error mapping, currency precision,
 Dexie persistence/account/business isolation, atomic and idempotent batch
 insertion, duplicate detection, date/currency-aware calculations, filters, and
-CSV formula-injection handling. Timezone tests cover legacy alias handling,
-country defaults, invalid and missing zones, and business-local midnight
-boundaries. Firestore emulator tests require Java and the
+CSV formula-injection handling. Financial Passport and loan tests cover
+business/date/currency isolation, empty and populated metrics, readiness
+declarations, amortization, fee accounting, validation bounds, and currency-
+correct CSV output. Timezone tests cover legacy alias handling, country
+defaults, invalid and missing zones, and business-local midnight boundaries.
+Firestore emulator tests require Java and the
 Firebase CLI; the default `npm test` run skips those cases when no emulator is
 active. `npm run build` type-checks and builds the app.
 
@@ -203,8 +213,12 @@ active. `npm run build` type-checks and builds the app.
   preview, and `/demo/dashboard` for the isolated synthetic workspace.
 - In an authenticated account with an active business, use `/app/dashboard`
   for actual local records, `/app/transactions` for CRUD/search/filter/export,
-  `/app/capture` for Smart Capture, or `/app/capture?mode=receipt` to scan a
-  receipt. Smart Capture requires explicit review and confirmation.
+  `/app/capture` for Smart Capture, `/app/passport` for a local financial
+  report, or `/app/loans` for repayment scenarios. Use
+  `/app/capture?mode=receipt` to scan a receipt. Smart Capture requires
+  explicit review and confirmation.
+- In the isolated synthetic workspace, use `/demo/passport` and `/demo/loans`
+  to explore the same tools with clearly labeled sample records.
 - Correct the business timezone in `/app/settings` if it is invalid. The
   country default is a suggestion, not a restriction on other regions within
   multi-timezone countries.

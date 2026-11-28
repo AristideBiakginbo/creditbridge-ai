@@ -278,7 +278,7 @@ export function DashboardPage() {
             ))}
           </ul>
           <Link className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-primary hover:underline" to="/app/passport">
-            {language === 'fr' ? 'Voir le concept' : 'Explore passport preview'} <ArrowRight aria-hidden="true" size={14} />
+            {language === 'fr' ? 'Ouvrir le passeport' : 'Open Financial Passport'} <ArrowRight aria-hidden="true" size={14} />
           </Link>
         </Card>
       </div>
