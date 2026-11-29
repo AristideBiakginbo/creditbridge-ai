@@ -3,6 +3,7 @@ import { onAuthStateChanged, type User } from 'firebase/auth'
 import { auth, signOutUser } from '../../lib/auth/authService'
 import { ensureUserProfile, getUserProfile, type UserProfile } from '../../lib/repositories/userRepository'
 import { AuthContext } from './authContext'
+import { creditBridgeDatabase } from '../../lib/db/database'
 
 export function AuthProvider({ children }: PropsWithChildren) {
   const [user, setUser] = useState<User | null>(auth?.currentUser ?? null)
@@ -12,21 +13,61 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const [authenticationError, setAuthenticationError] = useState(auth ? '' : 'Firebase Authentication is unavailable.')
 
   const loadProfile = useCallback(async (nextUser: User) => {
+    const uid = nextUser.uid
     try {
-      const existing = await getUserProfile(nextUser.uid)
-      if (auth?.currentUser?.uid !== nextUser.uid) return
+      const existing = await getUserProfile(uid)
+      if (auth?.currentUser?.uid !== uid) return
       if (existing) {
         setProfile(existing)
+        await creditBridgeDatabase.profiles.put({
+          uid,
+          displayName: existing.displayName,
+          email: existing.email,
+          activeBusinessId: existing.activeBusinessId,
+          onboardingCompleted: existing.onboardingCompleted,
+          updatedAt: Date.now(),
+          schemaVersion: 1,
+        })
       } else {
         const initialized = await ensureUserProfile(nextUser)
-        if (auth?.currentUser?.uid !== nextUser.uid) return
+        if (auth?.currentUser?.uid !== uid) return
         setProfile(initialized)
+        await creditBridgeDatabase.profiles.put({
+          uid,
+          displayName: initialized.displayName,
+          email: initialized.email,
+          activeBusinessId: initialized.activeBusinessId,
+          onboardingCompleted: initialized.onboardingCompleted,
+          updatedAt: Date.now(),
+          schemaVersion: 1,
+        })
       }
       setProfileStatus('ready')
     } catch {
-      if (auth?.currentUser?.uid !== nextUser.uid) return
-      setProfile(null)
-      setProfileStatus('error')
+      if (auth?.currentUser?.uid !== uid) return
+      try {
+        const cached = await creditBridgeDatabase.profiles.get(uid)
+        if (!cached) {
+          setProfile(null)
+          setProfileStatus('error')
+          return
+        }
+        setProfile({
+          uid,
+          displayName: cached.displayName,
+          email: cached.email,
+          photoURL: null,
+          onboardingCompleted: cached.onboardingCompleted,
+          activeBusinessId: cached.activeBusinessId,
+          createdAt: null,
+          updatedAt: null,
+          schemaVersion: 1,
+        })
+        setProfileStatus('ready')
+      } catch {
+        setProfile(null)
+        setProfileStatus('error')
+      }
     }
   }, [])
 
@@ -37,6 +78,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
       auth,
       (nextUser) => {
         if (!active) return
+        setProfile(null)
         setUser(nextUser)
         setAuthenticationError('')
         setIsLoading(false)

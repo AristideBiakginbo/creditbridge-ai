@@ -90,6 +90,20 @@ Transaction batches are validated before an IndexedDB transaction, and a
 local idempotency record prevents retrying a confirmed capture batch from
 creating another copy. This local batch marker is metadata, not cloud sync.
 
+IndexedDB records are isolated by browser origin, browser profile, and device.
+For example, `localhost:5173` and `localhost:4173` are separate origins and do
+not share IndexedDB records. This isolation is not evidence of data loss.
+The Privacy Center provides a versioned JSON backup and restore for the active
+account and business. Backups are generated locally and contain transactions,
+budgets, savings goals and contributions, receivables/debts and settlements.
+Optional conversation-history data can be included only when supplied by the
+AI module; Coach history is not retained for automatic export. JSON backups are
+unencrypted and must be handled as sensitive financial data. Files are strictly
+validated, ownership identifiers are never trusted, existing duplicates are
+preserved rather than overwritten, relationships are checked, and restoration
+uses an atomic IndexedDB transaction. Synthetic demo data is excluded. Backups
+are never uploaded to Firebase or a cloud service.
+
 Smart Capture calls the existing Firebase AI Logic service boundary with
 `ONLY_ON_DEVICE` for private transaction text and receipt contents. It discards
 results unless the SDK reports `on-device`, validates the structured response,

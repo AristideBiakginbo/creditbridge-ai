@@ -49,7 +49,10 @@ export function PwaControls() {
     window.addEventListener('online', handleOnline)
     window.addEventListener('offline', handleOffline)
     navigator.serviceWorker.addEventListener('controllerchange', handleControllerChange)
-    void navigator.serviceWorker.register('/sw.js', { scope: '/' }).then((result) => {
+    void navigator.serviceWorker.register('/sw.js', {
+      scope: '/',
+      updateViaCache: 'none',
+    }).then((result) => {
       if (!active) return
       registration = result
       if (result.waiting && navigator.serviceWorker.controller) setUpdateReady(true)

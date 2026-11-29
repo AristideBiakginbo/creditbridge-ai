@@ -33,7 +33,8 @@ function pwaServiceWorker(): Plugin {
       ]
       const source = `
 const CACHE_PREFIX = 'creditbridge-static-';
-const CACHE_NAME = CACHE_PREFIX + ${JSON.stringify(entry.fileName)};
+const CACHE_FORMAT_VERSION = 'v2';
+const CACHE_NAME = CACHE_PREFIX + CACHE_FORMAT_VERSION + '-' + ${JSON.stringify(entry.fileName)};
 const PRECACHE = ${JSON.stringify(precache)};
 const STATIC_PATHS = ['/assets/', '/brand/', '/favicon.svg', '/pwa.webmanifest'];
 
