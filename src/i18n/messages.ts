@@ -1,5 +1,10 @@
 const en = {
   'brand.tagline': 'Financial tools, built with care',
+  'footer.description': 'Practical financial tools for small businesses, designed with privacy and intermittent connectivity in mind.',
+  'footer.product': 'Product',
+  'footer.trust': 'Trust & project',
+  'footer.repository': 'GitHub repository',
+  'footer.disclaimer': 'Independent hackathon project; not endorsed by Google.',
   'nav.features': 'Features',
   'nav.howItWorks': 'How it works',
   'nav.privacy': 'Privacy',
@@ -113,6 +118,11 @@ const en = {
 
 const fr: Record<keyof typeof en, string> = {
   'brand.tagline': 'Des outils financiers conçus avec soin',
+  'footer.description': 'Des outils financiers pratiques pour les petites entreprises, conçus avec respect de la vie privée et une connectivité intermittente.',
+  'footer.product': 'Produit',
+  'footer.trust': 'Confiance et projet',
+  'footer.repository': 'Dépôt GitHub',
+  'footer.disclaimer': 'Projet indépendant de hackathon ; non approuvé par Google.',
   'nav.features': 'Fonctionnalités',
   'nav.howItWorks': 'Comment ça marche',
   'nav.privacy': 'Confidentialité',

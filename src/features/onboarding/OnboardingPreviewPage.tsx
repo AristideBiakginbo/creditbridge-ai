@@ -42,8 +42,25 @@ function loadDraft(uid: string): typeof initialDraft {
 }
 
 export function OnboardingPreviewPage() {
-  const { uid } = useAuth()
-  if (!uid) return null
+  const { uid, isLoading, profileStatus } = useAuth()
+  if (isLoading || (uid && profileStatus === 'loading')) {
+    return (
+      <main className="grid min-h-[50vh] place-items-center px-5" aria-live="polite">
+        <p className="text-sm text-muted-foreground">Loading account profile…</p>
+      </main>
+    )
+  }
+  if (!uid) {
+    return (
+      <main className="grid min-h-[50vh] place-items-center px-5">
+        <Card className="max-w-lg p-5 text-center">
+          <p className="text-sm text-muted-foreground">
+            Sign in before configuring a business workspace.
+          </p>
+        </Card>
+      </main>
+    )
+  }
   return <BusinessOnboardingForm key={uid} uid={uid} />
 }
 

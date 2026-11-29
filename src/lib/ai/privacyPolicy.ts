@@ -4,6 +4,7 @@ export type DataClassification =
   | 'general_education'
   | 'general_business_guidance'
   | 'synthetic_demo'
+  | 'private_financial_context'
   | 'financial_transactions'
   | 'receipt_contents'
   | 'bank_information'
@@ -26,6 +27,7 @@ export type InferenceAuthorization =
     }
 
 const sensitiveClassifications = new Set<DataClassification>([
+  'private_financial_context',
   'financial_transactions',
   'receipt_contents',
   'bank_information',

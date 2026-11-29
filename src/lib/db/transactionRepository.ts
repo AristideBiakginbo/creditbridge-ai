@@ -197,16 +197,30 @@ export class AccountTransactionRepository {
   async clearLocalData(): Promise<void> {
     await this.database.transaction(
       'rw',
-      this.database.transactions,
-      this.database.batches,
-      this.database.preferences,
-      this.database.profiles,
-      this.database.businesses,
+      [
+        this.database.transactions,
+        this.database.batches,
+        this.database.preferences,
+        this.database.profiles,
+        this.database.businesses,
+        this.database.budgets,
+        this.database.savingsGoals,
+        this.database.savingsContributions,
+        this.database.obligations,
+        this.database.settlements,
+        this.database.notificationDismissals,
+      ],
       async () => {
         await this.database.transactions.where('ownerId').equals(this.ownerId).delete()
         await this.database.batches.where('ownerId').equals(this.ownerId).delete()
         await this.database.preferences.where('ownerId').equals(this.ownerId).delete()
         await this.database.businesses.where('ownerId').equals(this.ownerId).delete()
+        await this.database.budgets.where('ownerId').equals(this.ownerId).delete()
+        await this.database.savingsGoals.where('ownerId').equals(this.ownerId).delete()
+        await this.database.savingsContributions.where('ownerId').equals(this.ownerId).delete()
+        await this.database.obligations.where('ownerId').equals(this.ownerId).delete()
+        await this.database.settlements.where('ownerId').equals(this.ownerId).delete()
+        await this.database.notificationDismissals.where('ownerId').equals(this.ownerId).delete()
         await this.database.profiles.delete(this.ownerId)
       },
     )

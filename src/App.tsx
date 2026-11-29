@@ -8,6 +8,7 @@ import { GuestRoute } from './app/router/GuestRoute'
 import { OnboardingGuard } from './app/router/OnboardingGuard'
 import { WorkspaceGuard } from './app/router/WorkspaceGuard'
 import { VerificationGuard } from './app/router/VerificationGuard'
+import { PwaControls } from './components/common/PwaControls'
 
 const router = createBrowserRouter([
   {
@@ -177,20 +178,27 @@ const router = createBrowserRouter([
           return { Component: PrivacyCenterPage }
         },
       },
-      ...[
-        'analytics',
-        'budgets',
-        'goals',
-        'debts',
-        'notifications',
-        'help',
-      ].map((path) => ({
+      {
+        path: 'analytics',
+        lazy: async () => {
+          const { AnalyticsPage } = await import('./features/analytics/AnalyticsPage')
+          return { Component: AnalyticsPage }
+        },
+      },
+      ...['budgets', 'goals', 'debts', 'notifications'].map((path) => ({
         path,
+        lazy: async () => {
+          const { FinanceToolsPage } = await import('./features/finance/FinanceToolsPage')
+          return { Component: FinanceToolsPage }
+        },
+      })),
+      {
+        path: 'help',
         lazy: async () => {
           const { UpcomingPage } = await import('./features/workspace/UpcomingPage')
           return { Component: UpcomingPage }
         },
-      })),
+      },
     ],
   },
   {
@@ -245,12 +253,21 @@ const router = createBrowserRouter([
           return { Component: DemoLoanSimulatorPage }
         },
       },
+      {
+        path: 'analytics',
+        lazy: async () => {
+          const { AnalyticsPage } = await import('./features/analytics/AnalyticsPage')
+          return { Component: AnalyticsPage }
+        },
+      },
+      ...['budgets', 'goals', 'debts', 'notifications'].map((path) => ({
+        path,
+        lazy: async () => {
+          const { FinanceToolsPage } = await import('./features/finance/FinanceToolsPage')
+          return { Component: FinanceToolsPage }
+        },
+      })),
       ...[
-        'analytics',
-        'budgets',
-        'goals',
-        'debts',
-        'notifications',
         'privacy',
         'settings',
         'help',
@@ -291,6 +308,7 @@ function App() {
         <Suspense fallback={<RouteLoadingScreen />}>
           <RouterProvider router={router} />
         </Suspense>
+        <PwaControls />
       </LanguageProvider>
     </ThemeProvider>
   )

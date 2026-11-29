@@ -1,4 +1,12 @@
 import Dexie, { type EntityTable } from 'dexie'
+import type {
+  LocalBudget,
+  LocalNotificationDismissal,
+  LocalObligation,
+  LocalSavingsContribution,
+  LocalSavingsGoal,
+  LocalSettlement,
+} from './financeSchema.ts'
 import type { LocalTransaction, LocalTransactionBatch } from './schema.ts'
 
 export interface LocalProfile {
@@ -41,6 +49,12 @@ export class CreditBridgeDatabase extends Dexie {
   transactions!: EntityTable<LocalTransaction, 'id'>
   batches!: EntityTable<LocalTransactionBatch, 'id'>
   preferences!: EntityTable<LocalPreference, 'id'>
+  budgets!: EntityTable<LocalBudget, 'id'>
+  savingsGoals!: EntityTable<LocalSavingsGoal, 'id'>
+  savingsContributions!: EntityTable<LocalSavingsContribution, 'id'>
+  obligations!: EntityTable<LocalObligation, 'id'>
+  settlements!: EntityTable<LocalSettlement, 'id'>
+  notificationDismissals!: EntityTable<LocalNotificationDismissal, 'id'>
 
   constructor(name = 'creditbridge-local-v1') {
     super(name)
@@ -52,6 +66,14 @@ export class CreditBridgeDatabase extends Dexie {
     })
     this.version(2).stores({
       batches: 'id, ownerId, businessId, createdAt',
+    })
+    this.version(3).stores({
+      budgets: 'id, ownerId, businessId, [ownerId+businessId], currency, category',
+      savingsGoals: 'id, ownerId, businessId, [ownerId+businessId], currency, dueDate',
+      savingsContributions: 'id, ownerId, businessId, [ownerId+businessId], goalId, contributionDate',
+      obligations: 'id, ownerId, businessId, [ownerId+businessId], direction, dueDate',
+      settlements: 'id, ownerId, businessId, [ownerId+businessId], obligationId, settlementDate',
+      notificationDismissals: 'id, ownerId, businessId, [ownerId+businessId], notificationId',
     })
   }
 }

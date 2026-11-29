@@ -1,9 +1,11 @@
 export { getDeviceModelAvailability } from './capabilities'
 export { AIServiceError } from './errors'
 export {
+  askPrivateFinancialCoach,
   extractPrivateTransactions,
   extractPrivateReceipt,
   prepareOnDeviceModel,
+  runCoachEducationScenario,
   runPlaygroundScenario,
 } from './hybridAI'
 export {

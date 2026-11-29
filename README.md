@@ -40,6 +40,18 @@ the Firebase and hybrid-AI services:
 - A predefined-prompt financial education assistant. Cloud-capable requests
   require fresh, request-scoped consent; arbitrary prompts and private records
   are not accepted by this view.
+- A private conversational financial coach and predefined cloud-education
+  assistant. Private questions receive a 30-day deterministic business summary
+  and are restricted to `ONLY_ON_DEVICE`; responses are session-only and are
+  shown only after SDK source confirmation.
+- Advanced local analytics with period comparisons, currency separation,
+  business-local date windows, and a 14-day activity view.
+- Local Dexie v3 budgets, savings goals/contributions, receivables/payables,
+  settlements, and deduplicated in-app reminders. These records are scoped to
+  account and business and are isolated from demonstration data.
+- A production PWA shell with a generated static service worker, install/update
+  controls, and an offline fallback. Financial and Firebase requests are not
+  cached. Route guards and authentication behavior remain enforced.
 - A development-only hybrid-AI diagnostic playground at `/dev/hybrid-ai`.
 
 The demonstration repository uses a dedicated versioned `localStorage` key,

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDownUp, FileCheck2, LayoutDashboard, LogOut, Menu, MessageCircle, Settings, Shield, WalletCards, WandSparkles, X } from 'lucide-react'
+import { Activity, ArrowDownUp, Bell, FileCheck2, LayoutDashboard, LogOut, Menu, MessageCircle, Settings, Shield, Target, WalletCards, WandSparkles, X } from 'lucide-react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../providers/useAuth'
 import { useLanguage } from '../providers/useLanguage'
@@ -13,6 +13,10 @@ const items = [
   { path: 'passport', icon: FileCheck2, en: 'Financial Passport', fr: 'Passeport financier' },
   { path: 'loans', icon: WalletCards, en: 'Loan Simulator', fr: 'Simulateur de prêt' },
   { path: 'assistant', icon: MessageCircle, en: 'AI Assistant', fr: 'Assistant IA' },
+  { path: 'analytics', icon: Activity, en: 'Analytics', fr: 'Analyses' },
+  { path: 'budgets', icon: Target, en: 'Budgets & Goals', fr: 'Budgets et objectifs' },
+  { path: 'debts', icon: ArrowDownUp, en: 'Receivables & Debts', fr: 'Créances et dettes' },
+  { path: 'notifications', icon: Bell, en: 'Local reminders', fr: 'Rappels locaux' },
   { path: 'settings', icon: Settings, en: 'Settings', fr: 'Paramètres' },
   { path: 'privacy', icon: Shield, en: 'Privacy', fr: 'Confidentialité' },
 ] as const

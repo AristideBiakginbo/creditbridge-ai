@@ -145,7 +145,7 @@ export function LandingPage() {
                 {t('landing.subhead')}
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link className={buttonClasses('primary', 'min-h-12')} to="/onboarding">
+                <Link className={buttonClasses('primary', 'min-h-12')} to="/register">
                   {t('landing.primary')}
                   <ArrowRight aria-hidden="true" size={17} />
                 </Link>
@@ -386,7 +386,7 @@ export function LandingPage() {
                   : 'Explore the product preview using clearly labeled synthetic data.'}
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link className={buttonClasses('outline', 'border-white bg-white text-primary hover:bg-emerald-50')} to="/onboarding">
+                <Link className={buttonClasses('outline', 'border-white bg-white text-primary hover:bg-emerald-50')} to="/register">
                   {t('landing.primary')}
                 </Link>
                 <Link className={buttonClasses('ghost', 'text-primary-foreground hover:bg-white/10')} to="/demo">

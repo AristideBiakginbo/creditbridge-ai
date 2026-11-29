@@ -9,10 +9,12 @@ import { Card } from '../../components/ui/Card'
 import { inputClasses } from '../../components/ui/fields'
 import { signInWithEmail, signInWithGoogle } from '../../lib/auth/authService'
 import { mapAuthError } from '../../lib/auth/authErrors'
+import { useAuth } from '../../app/providers/useAuth'
 
 export function LoginPreviewPage() {
   const { language } = useLanguage()
   const french = language === 'fr'
+  const { authenticationError } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const [email, setEmail] = useState('')
@@ -62,6 +64,11 @@ export function LoginPreviewPage() {
           <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary">{french ? 'Votre espace professionnel' : 'Your business workspace'}</p>
           <h1 className="mt-3 max-w-md font-display text-3xl font-extrabold text-foreground">{french ? 'Retrouvez vos registres financiers' : 'Return to your financial records'}</h1>
           <form className="mt-8 grid max-w-md gap-4" onSubmit={submit}>
+            {authenticationError && (
+              <p className="rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive" role="alert">
+                {authenticationError}
+              </p>
+            )}
             <label className="grid gap-1.5 text-xs font-semibold">
               {french ? 'Adresse e-mail' : 'Email address'}
               <input autoComplete="email" className={inputClasses} onChange={(event) => setEmail(event.target.value)} required type="email" value={email} />

@@ -49,7 +49,7 @@ export function PublicLayout() {
             >
               {t('nav.signIn')}
             </Link>
-            <Link className={buttonClasses('primary', 'min-h-10')} to="/onboarding">
+            <Link className={buttonClasses('primary', 'min-h-10')} to="/register">
               {t('nav.getStarted')}
             </Link>
           </div>
@@ -95,7 +95,7 @@ export function PublicLayout() {
               <Link
                 className={buttonClasses('primary', 'w-full')}
                 onClick={() => setMenuOpen(false)}
-                to="/onboarding"
+                to="/register"
               >
                 {t('nav.getStarted')}
               </Link>
@@ -113,13 +113,12 @@ export function PublicLayout() {
               <Brand />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">
-              Practical financial tools for small businesses, designed with
-              privacy and intermittent connectivity in mind.
+              {t('footer.description')}
             </p>
           </div>
           <div>
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-foreground">
-              Product
+              {t('footer.product')}
             </h2>
             <div className="mt-3 grid gap-2 text-sm text-muted-foreground">
               <Link className="hover:text-foreground" to="/features">{t('nav.features')}</Link>
@@ -129,7 +128,7 @@ export function PublicLayout() {
           </div>
           <div>
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-foreground">
-              Trust &amp; project
+              {t('footer.trust')}
             </h2>
             <div className="mt-3 grid gap-2 text-sm text-muted-foreground">
               <Link className="hover:text-foreground" to="/privacy">{t('nav.privacy')}</Link>
@@ -140,14 +139,13 @@ export function PublicLayout() {
                 rel="noreferrer"
                 target="_blank"
               >
-                GitHub repository
+                {t('footer.repository')}
               </a>
             </div>
           </div>
         </div>
         <div className="border-t border-border px-4 py-4 text-center text-xs text-muted-foreground">
-          © {copyrightYear} CreditBridge AI · Independent hackathon
-          project; not endorsed by Google.
+          © {copyrightYear} CreditBridge AI · {t('footer.disclaimer')}
         </div>
       </footer>
     </div>

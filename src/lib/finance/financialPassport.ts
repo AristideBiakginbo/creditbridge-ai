@@ -166,14 +166,21 @@ export function calculatePassportMetrics(
 
   for (const transaction of transactions) {
     const categoryKey = `${transaction.type}\u0000${transaction.category}`
+    const categoryTotal = (categoryTotals.get(categoryKey) ?? 0) + transaction.amountMinor
+    if (!Number.isSafeInteger(categoryTotal)) {
+      throw new RangeError('The selected category total exceeds the safe integer range.')
+    }
     categoryTotals.set(
       categoryKey,
-      (categoryTotals.get(categoryKey) ?? 0) + transaction.amountMinor,
+      categoryTotal,
     )
     const monthKey = transaction.transactionDate.slice(0, 7)
     const month = monthlyTotals.get(monthKey) ?? { incomeMinor: 0, expenseMinor: 0 }
     if (transaction.type === 'income') month.incomeMinor += transaction.amountMinor
     else month.expenseMinor += transaction.amountMinor
+    if (!Number.isSafeInteger(month.incomeMinor) || !Number.isSafeInteger(month.expenseMinor)) {
+      throw new RangeError('The selected monthly total exceeds the safe integer range.')
+    }
     monthlyTotals.set(monthKey, month)
   }
 
@@ -189,16 +196,22 @@ export function calculatePassportMetrics(
     .sort((left, right) => right.amountMinor - left.amountMinor)
   const monthlyCashFlow = [...monthlyTotals]
     .sort(([left], [right]) => left.localeCompare(right))
-    .map(([month, totals]) => ({
-      month,
-      ...totals,
-      netCashFlowMinor: totals.incomeMinor - totals.expenseMinor,
-    }))
+    .map(([month, totals]) => {
+      const netCashFlowMinor = totals.incomeMinor - totals.expenseMinor
+      if (!Number.isSafeInteger(netCashFlowMinor)) {
+        throw new RangeError('The selected monthly net total exceeds the safe integer range.')
+      }
+      return { month, ...totals, netCashFlowMinor }
+    })
+  const netCashFlowMinor = incomeMinor - expenseMinor
+  if (!Number.isSafeInteger(netCashFlowMinor)) {
+    throw new RangeError('The selected net total exceeds the safe integer range.')
+  }
 
   return {
     incomeMinor,
     expenseMinor,
-    netCashFlowMinor: incomeMinor - expenseMinor,
+    netCashFlowMinor,
     transactionCount: transactions.length,
     incomeTransactionCount: incomes.length,
     expenseTransactionCount: expenses.length,
