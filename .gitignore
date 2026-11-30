@@ -33,3 +33,5 @@ dist-ssr
 .firebase/
 firebase-debug.log
 firebase-debug.*.log
+# Local audit reports
+audit.txt
